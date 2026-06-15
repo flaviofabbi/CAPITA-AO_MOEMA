@@ -1,0 +1,17 @@
+# dependências
+node_modules
+
+# build
+dist
+dist-ssr
+
+# variáveis de ambiente (NUNCA suba este arquivo para o GitHub)
+.env
+.env.local
+.env.*.local
+
+# editor / sistema
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.local

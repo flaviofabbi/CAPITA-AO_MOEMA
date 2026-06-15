@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Regras de segurança do Firestore para o app Captação X.
+//
+// IMPORTANTE: estas regras liberam leitura/escrita para qualquer pessoa
+// que tenha o endereço do app (sem login). Use-as apenas para começar
+// rapidamente (ex: equipe interna usando um link "privado"). Se quiser
+// mais segurança, o ideal é adicionar login (Firebase Authentication) e
+// trocar "if true" por "if request.auth != null".
+//
+// Como aplicar:
+// 1. Acesse o Firebase Console > Firestore Database > Regras
+// 2. Cole o conteúdo abaixo
+// 3. Clique em "Publicar"
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /pontos/{pontoId} {
+      allow read, write: if true;
+    }
+
+    match /config/{docId} {
+      allow read, write: if true;
+    }
+  }
+}
